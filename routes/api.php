@@ -27,3 +27,17 @@ Route::get('/etiquetas/{id}',[EtiquetaApiController::class,'show']);
 Route::post('/etiquetas',[EtiquetaApiController::class,'store']);
 Route::put('/etiquetas/{id}',[EtiquetaApiController::class,'update']);
 Route::delete('/etiquetas/{id}',[EtiquetaApiController::class,'destroy']);
+
+// USUARIO
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PostController;
+
+// Registro / Login / Logout
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+Route::middleware('auth:sanctum')->post('/logout', [AuthController::class, 'logout']);
+
+// Posts
+Route::apiResource('posts', PostController::class);
+
+
